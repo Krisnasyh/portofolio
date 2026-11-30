@@ -13,7 +13,33 @@ window.addEventListener("resize",updateActive);window.addEventListener("hashchan
 document.querySelectorAll(".cc[data-copy]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=a.getAttribute("data-copy"),ct=a.querySelector(".ct");function done(ok){var old=ct.getAttribute("data-t")||ct.textContent;ct.setAttribute("data-t",old);ct.textContent=ok?"Copied to clipboard!":"Copy failed, long-press to copy";a.classList.add("copied");clearTimeout(a._t);a._t=setTimeout(function(){ct.textContent=old;a.classList.remove("copied")},1600)}
 function fb(){var x=document.createElement("textarea");x.value=t;x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand("copy")}catch(_){}document.body.removeChild(x);done(ok)}
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true)},fb)}else{fb()}})});
-var cf=document.getElementById("cf");cf.onsubmit=function(e){e.preventDefault();var n=document.getElementById("cn").value,em=document.getElementById("ce").value,m=document.getElementById("cm").value;location.href="mailto:morschekitanaa@gmail.com?subject="+encodeURIComponent("Portfolio message from "+n)+"&body="+encodeURIComponent(m)+"%0A%0A"+encodeURIComponent(n+" ("+em+")")};
+var cf=document.getElementById("cf");
+if(cf){cf.addEventListener("submit",async function(e){
+  e.preventDefault();
+  var name=document.getElementById("cn").value.trim();
+  var email=document.getElementById("ce").value.trim();
+  var message=document.getElementById("cm").value.trim();
+  var status=document.getElementById("cf-status");
+  var button=cf.querySelector('button[type="submit"]');
+  button.disabled=true;
+  status.removeAttribute("data-state");
+  status.textContent="Sending your message…";
+  try{
+    var response=await fetch("https://formsubmit.co/ajax/morschekitanaa@gmail.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:name,email:email,_replyto:email,message:message,_subject:"New portfolio message"})
+    });
+    var result=await response.json();
+    if(!response.ok||result.success===false)throw new Error(result.message||"Unable to send your message.");
+    status.dataset.state="success";
+    status.textContent="Thanks! Your message was sent.";
+    cf.reset();
+  }catch(error){
+    status.dataset.state="error";
+    status.textContent="Sorry, the message could not be sent. Please try again later or email me directly.";
+  }finally{button.disabled=false}
+})}
 
 
 // Scroll progress fills as the page moves from Home to Contact.
