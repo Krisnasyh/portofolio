@@ -1,7 +1,7 @@
 var words=["Data Analyst","Game Developer","Programmer"],skills={hard:["Data analysis","Data cleaning and preparation","Exploratory data analysis","Business intelligence","Data interpretation","Roblox Studio","Luau scripting","Client-server logic","UI development","Game systems","SQL (DDL and DML)","MySQL","SQL Server","Oracle SQL and PL/SQL","Go","C#","ASP.NET","HTML and CSS","Java EE (Servlet and JSP)"],soft:["Logical thinking","Problem solving","Strategic thinking","Teamwork","Independent work and ownership"]};
 var root=document.documentElement;
 try{var sv=localStorage.getItem("theme");if(sv)root.setAttribute("data-theme",sv)}catch(e){}
-document.getElementById("theme").onclick=function(){var cur=root.getAttribute("data-theme"),dark=cur?cur==="dark":matchMedia("(prefers-color-scheme: dark)").matches,n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}};
+var themeButton=document.getElementById("theme");themeButton.onclick=function(){var current=root.getAttribute("data-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),next=current==="dark"?"light":"dark";root.setAttribute("data-theme",next);themeButton.setAttribute("aria-label",next==="dark"?"Switch to light theme":"Switch to dark theme");try{localStorage.setItem("theme",next)}catch(e){}};
 var links=Array.prototype.slice.call(document.querySelectorAll(".links a"));
 var sections=Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
 var header=document.querySelector("header");
